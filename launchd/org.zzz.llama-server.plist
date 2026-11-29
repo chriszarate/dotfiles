@@ -21,9 +21,12 @@
 		<string>-c</string>
 		<string>
 			exec 2&gt;&gt;"$HOME/Library/Logs/llama-server.launchd.log"
-			cd "${LLM_MODELS_DIR:-$HOME/Code/models}" || exit 1
+			models_dir="${LLM_MODELS_DIR:-$HOME/Code/models}"
+			if [ -d "$models_dir" ]; then
+				cd "$models_dir" || exit 1
+			fi
 			exec llama-server \
-				--cors-origins http://host.docker.internal:4040 \
+				--cors-origins http://host.docker.internal:4040,https://kahlo.taila9d3dc.ts.net:4040 \
 				--log-file "$HOME/Library/Logs/llama-server.log" \
 				--mcp-servers-config "$HOME/.dotfiles/agents/mcp.json" \
 				--models-preset "$HOME/.dotfiles/agents/models.conf" \

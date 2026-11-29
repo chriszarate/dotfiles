@@ -8,7 +8,6 @@ set -euo pipefail
 
 # Relative to home directory.
 DOTFILES="$HOME/.dotfiles"
-MODELS_DIR="${LLM_MODELS_DIR:-$HOME/Code/models}"
 
 die() {
 	printf '❌ %s\n' "$*" >&2
@@ -20,11 +19,6 @@ for tool in llama-server jq curl; do
 	command -v "$tool" >/dev/null 2>&1 ||
 		die "$tool not found. Run bin/setup-homebrew.sh first."
 done
-
-# launchd/org.zzz.llama-server.plist changes to this directory before it
-# starts the server, and exits if the directory is missing. A `model =` line
-# in models.conf is a path relative to it.
-mkdir -p "$MODELS_DIR"
 
 if [ "$(uname)" != "Darwin" ]; then
 	echo "⚠️  The server runs as a launchd agent, which needs macOS; not started."
