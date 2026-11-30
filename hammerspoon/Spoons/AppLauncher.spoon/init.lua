@@ -86,7 +86,9 @@ function obj:start(config)
 		local content = table.concat(lines, "\n")
 
 		modal = hs.hotkey.modal.new(mapping.modifier, mapping.key, nil)
-		timer = hs.timer.delayed.new(timeout, modal.exit)
+		timer = hs.timer.delayed.new(timeout, function()
+			modal:exit()
+		end)
 
 		function modal:entered()
 			timer:start()
@@ -114,7 +116,9 @@ function obj:start(config)
 			end)
 		end
 
-		modal:bind({}, 'ESCAPE', modal.exit)
+		modal:bind({}, 'ESCAPE', function()
+			modal:exit()
+		end)
 	end
 
 	for _, mapping in ipairs(mappings) do
